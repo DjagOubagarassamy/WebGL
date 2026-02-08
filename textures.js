@@ -23,7 +23,23 @@ shaders['textures'] = {
 		//================================================================
 		precision mediump float;
 		varying vec2 pos;
-	
+		
+		vec3 interpolate(float v, vec3 colA, vec3 colB)
+		{
+			return colA * (1.00 - v) + colB * v;
+		}
+		vec3 interpolateBis(float v, float a, float b, vec3 colA, vec3 colB)
+		{
+			float alpha = (v - a) / (b - a);
+			return colA * (1.0 - alpha) + colB * alpha;
+		}
+
+		vec3 interpolate2Bis(float v, float a, float b, vec3 colA, vec3 colB,  vec3 colC)
+		{
+			float alpha = (v - a) / (b - a);
+			return colA * (1.0 - alpha) + colB * alpha;
+		}
+
 		uniform sampler2D uSampler;
 		uniform float uTransp;
 		uniform float uHotpoint;
@@ -32,10 +48,25 @@ shaders['textures'] = {
 	
 		void main(void)
 		{
+			vec3 melange;
 			vec4 col = texture2D(uSampler, pos);
 			float density = (col.r + col.g + col.b) / 3.0;
+			vec3 bleu = vec3(0.0, 0.0, 1.0);
+			vec3 jaune = vec3(1.0, 1.0, 0.0);
+			vec3 rouge = vec3(1.0, 0.0, 0.0);
+			float seuil_bas = uThresL;
+			float seuil_haut = uThresH;
+			if(density < uHotpoint)
+			{
+				melange = interpolateBis(density, 0.0, uHotpoint, bleu, rouge);
+			} 
+			else
+			{
+				melange = interpolateBis(density, uHotpoint, 1.0, bleu, rouge);
+			}
 			float alpha = density * uTransp;
-			gl_FragColor = vec4(col.rgb, alpha);
+			gl_FragColor = vec4(melange, alpha);
+
 		}
 		//================================================================`
 	};

@@ -76,6 +76,7 @@ function initCallbacks(canvas)
 
 
 // =====================================================
+
 function initTexture(imgName)
 {
 	var texImage = new Image();
@@ -99,6 +100,7 @@ function initTexture(imgName)
 
 
 // =====================================================
+
 function compileShaders(Obj3D)
 {
 	Obj3D.vshader = gl.createShader(gl.VERTEX_SHADER);
@@ -128,22 +130,25 @@ function compileShaders(Obj3D)
 }
 
 // =====================================================
+
 function drawScene() {
+
+	// rotZ += 0.01;
+	// mat4.identity(rotMatrix);
+	// mat4.rotate(rotMatrix, rotX, [1, 0, 0]);
+	// mat4.rotate(rotMatrix, rotZ, [0, 0, 1]);
 	gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
 	if(serie != gui.serie.value) {
 		serie=gui.serie.value;
 		PLANES = new textures();
 	}
-
+	if(gui.checkbox.value){
+		autoRotate(gui.coef_ralentissement);
+	}
 	PLANES.draw();
 }
 
-
-
-
-
-
-
-
 //
+
+

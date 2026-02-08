@@ -1,4 +1,8 @@
 
+function rotate() {
+
+}
+
 var gui={
    spacing	: {value:0.006, min:0.0001, max:0.02, step:0.0001, text:"Spacing"},
    transp	: {value:1.0, min:1.0, max:6.0, step:0.2, text:"Transparency"},
@@ -8,11 +12,18 @@ var gui={
    depth		: {value:10, min:1, max:100, step:1, text:"View Depth"},
    plane		: {value:50, min:1, max:100, step:1, text:"One Plane"},
    serie    : {value:1},
+   checkbox : {value: false, text: "Rotation automatique"},
+   coef_ralentissement : {value: 1.0, min: 1.0, max:10.0, step: 0.2, text:"Coefficient de ralentissement"}
 }
 
 
 var lspc  = '\xa0'.repeat(10)
 var llspc = '\xa0'.repeat(40)
+var rotX = 0;
+var rotY = 0;
+var trX = 0;
+var trY = 0;
+
 
 //=============================================================
 function initGui()
@@ -37,6 +48,9 @@ function initGui()
    gui_slider(sec,gui.depth)
    gui_slider(sec,gui.plane)
    gui_vspace(sec)
+   gui_checkbox(sec, gui.checkbox)
+   gui_vspace(sec)
+   gui_slider(sec, gui.coef_ralentissement)
 
    sec=gui_section("Objects")
    insert(sec,"serie01/view.png",1)
@@ -128,6 +142,7 @@ function gui_checkbox(sec,obj)
          'change',
          function() {
             obj.value=box.checked
+            if(obj.callback) obj.callback(box.checked);
          }
       )
 

@@ -111,6 +111,12 @@ function handleMouseMove(event) {
 	drawScene();
 }
 
+function autoRotate(coef) {
+	rotZ += 0.01 * coef;
+	mat4.identity(rotMatrix);
+	mat4.rotate(rotMatrix, rotX, [1, 0, 0]);
+	mat4.rotate(rotMatrix, rotZ, [0, 0, 1]);
+}
 
 
 
