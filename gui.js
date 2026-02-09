@@ -13,7 +13,7 @@ var gui={
    plane		: {value:50, min:1, max:100, step:1, text:"One Plane"},
    serie    : {value:1},
    checkbox : {value: false, text: "Rotation automatique"},
-   vitesse : {value: InertieSliderVitesse(1), min: 1.0, max:10.0, step: 0.2, text:"Vitesse", callback: function(){ while (gui.vitesse.value > 1) RaletissementSlider(gui.vitesse.value) } }
+   vitesse : {value: 1.0, min: 1.0, max:10.0, step: 0.2, text:"Vitesse", callback: function(){ while (gui.vitesse.value > 1.0) gui.vitesse.value *= 0.99 } }
 }
 
 

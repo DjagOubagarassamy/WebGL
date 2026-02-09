@@ -118,11 +118,7 @@ function autoRotate(coef) {
 	mat4.rotate(rotMatrix, rotZ, [0, 0, 1]);
 }
 
-function InertieSliderVitesse(val) {
-	while (gui.vitesse.value > 1) {
-		gui.vitesse.value *= 0.99;
-	}
-	return gui.vitesse.value;
+function RaletissementSlider(coef) {
 }
 
 
