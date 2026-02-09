@@ -45,6 +45,9 @@ shaders['textures'] = {
 		uniform float uHotpoint;
 		uniform float uThresL;
 		uniform float uThresH;
+		uniform bool uHotpoint_magenta;
+		uniform bool uHotpoint_green;
+		uniform bool uHotpoint_yellow;
 	
 		void main(void)
 		{
@@ -54,15 +57,24 @@ shaders['textures'] = {
 			vec3 bleu = vec3(0.0, 0.0, 1.0);
 			vec3 jaune = vec3(1.0, 1.0, 0.0);
 			vec3 rouge = vec3(1.0, 0.0, 0.0);
+			vec3 col1;
+			vec3 col2;
+			if (uHotpoint_magenta) {
+				col1 = vec3(1.0, 0.0, 1.0);
+			} else if (uHotpoint_green) {
+				col1 = vec3(0.0, 1.0, 0.0);
+			} else if (uHotpoint_yellow) {
+				col1 = vec3(1.0, 1.0, 0.0);
+			} 
 			float seuil_bas = uThresL;
 			float seuil_haut = uThresH;
 			if(density < uHotpoint)
 			{
-				melange = interpolateBis(density, 0.0, uHotpoint, bleu, rouge);
+				melange = interpolateBis(density, 0.0, uHotpoint, bleu, col1);
 			} 
 			else
 			{
-				melange = interpolateBis(density, uHotpoint, 1.0, bleu, rouge);
+				melange = interpolateBis(density, uHotpoint, 1.0, col1, rouge);
 			}
 			float alpha = density * uTransp;
 			gl_FragColor = vec4(melange, alpha);
@@ -121,6 +133,9 @@ shaders['textures'] = {
 			this.shaderParams.uHpoint = gl.getUniformLocation(this.shader, "uHotpoint");
 			this.shaderParams.uThresL = gl.getUniformLocation(this.shader, "uThresL");
 			this.shaderParams.uThresH = gl.getUniformLocation(this.shader, "uThresH");
+			this.shaderParams.uHotpoint_magenta = gl.getUniformLocation(this.shader, "uHotpoint_magenta");
+			this.shaderParams.uHotpoint_green = gl.getUniformLocation(this.shader, "uHotpoint_green");
+			this.shaderParams.uHotpoint_yellow = gl.getUniformLocation(this.shader, "uHotpoint_yellow");
 	
 			this.vBuffer.itemSize = 2;
 			this.vBuffer.numItems = 4;
@@ -150,6 +165,9 @@ shaders['textures'] = {
 			gl.uniform1f(this.shaderParams.uHpoint, gui.hotpoint.value);
 			gl.uniform1f(this.shaderParams.uThresL, gui.thresL.value);
 			gl.uniform1f(this.shaderParams.uThresH, gui.thresH.value);
+			gl.uniform1i(this.shaderParams.uHotpoint_magenta, gui.hotpoint_magenta.value);
+			gl.uniform1i(this.shaderParams.uHotpoint_green, gui.hotpoint_green.value);
+			gl.uniform1i(this.shaderParams.uHotpoint_yellow, gui.hotpoint_yellow.value);
 	
 			this.shaderParams.samplerUniform = gl.getUniformLocation(this.shader, "uSampler");
 			gl.bindTexture(gl.TEXTURE_2D, this.texture[numImg]);

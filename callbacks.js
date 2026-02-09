@@ -118,8 +118,12 @@ function autoRotate(coef) {
 	mat4.rotate(rotMatrix, rotZ, [0, 0, 1]);
 }
 
-function RaletissementSlider(coef) {
+function RaletissementSlider() {
+	if (gui.vitesse.value > 1.0) {
+		gui.vitesse.value *= 0.99;
+		gui.vitesse.slider.value = gui.vitesse.value;
+		gui.vitesse.slider.txt.nodeValue = "Vitesse" + " : " + gui.vitesse.value.toFixed(1);
+	}
 }
-
 
 //

@@ -7,15 +7,17 @@ var gui={
    spacing	: {value:0.006, min:0.0001, max:0.02, step:0.0001, text:"Spacing"},
    transp	: {value:1.0, min:1.0, max:6.0, step:0.2, text:"Transparency"},
    hotpoint	: {value:0.3, min:0.0, max:1.0, step:0.01, text:"Hot point"},
+   hotpoint_magenta	: {value: true, text:"Magenta"},
+   hotpoint_green	: {value: false, text:"Green"},
+   hotpoint_yellow	: {value: false, text:"Yellow"},
    thresL	: {value:0.0, min:0.0, max:1.0, step:0.0001, text:"Threshold Min"},
    thresH	: {value:1.0, min:0.0, max:1.0, step:0.0001, text:"Threshold Max"},
    depth		: {value:10, min:1, max:100, step:1, text:"View Depth"},
    plane		: {value:50, min:1, max:100, step:1, text:"One Plane"},
    serie    : {value:1},
    checkbox : {value: false, text: "Rotation automatique"},
-   vitesse : {value: 1.0, min: 1.0, max:10.0, step: 0.2, text:"Vitesse", callback: function(){ while (gui.vitesse.value > 1.0) gui.vitesse.value *= 0.99 } }
+   vitesse :  {value: 1.0, min: 1.0, max:10.0, step: 0.2, text:"Vitesse"}
 }
-
 
 var lspc  = '\xa0'.repeat(10)
 var llspc = '\xa0'.repeat(40)
@@ -41,6 +43,13 @@ function initGui()
    gui_vspace(sec)
    gui_slider(sec,gui.transp)
    gui_slider(sec,gui.hotpoint)
+   gui_vspace(sec)
+   gui_text(sec,"Choix des couleurs du Hot Point")
+   gui_text(sec,"N'EN SELECTIONNER QU'UNE SEULE !")
+   gui_vspace(sec)
+   gui_checkbox(sec, gui.hotpoint_magenta)
+   gui_checkbox(sec, gui.hotpoint_green)
+   gui_checkbox(sec, gui.hotpoint_yellow)
    gui_vspace(sec)
    gui_slider(sec,gui.thresL)
    gui_slider(sec,gui.thresH)
