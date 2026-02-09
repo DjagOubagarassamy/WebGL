@@ -13,7 +13,7 @@ var gui={
    plane		: {value:50, min:1, max:100, step:1, text:"One Plane"},
    serie    : {value:1},
    checkbox : {value: false, text: "Rotation automatique"},
-   coef_ralentissement : {value: 1.0, min: 1.0, max:10.0, step: 0.2, text:"Coefficient de ralentissement"}
+   vitesse : {value: InertieSliderVitesse(1), min: 1.0, max:10.0, step: 0.2, text:"Vitesse", callback: function(){ while (gui.vitesse.value > 1) RaletissementSlider(gui.vitesse.value) } }
 }
 
 
@@ -50,7 +50,7 @@ function initGui()
    gui_vspace(sec)
    gui_checkbox(sec, gui.checkbox)
    gui_vspace(sec)
-   gui_slider(sec, gui.coef_ralentissement)
+   gui_slider(sec, gui.vitesse)
 
    sec=gui_section("Objects")
    insert(sec,"serie01/view.png",1)

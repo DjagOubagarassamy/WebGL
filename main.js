@@ -144,8 +144,10 @@ function drawScene() {
 		PLANES = new textures();
 	}
 	if(gui.checkbox.value){
-		autoRotate(gui.coef_ralentissement);
+		autoRotate(gui.vitesse.value);
+		RaletissementSlider();
 	}
+
 	PLANES.draw();
 }
 
